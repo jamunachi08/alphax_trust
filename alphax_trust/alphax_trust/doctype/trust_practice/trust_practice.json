@@ -1,0 +1,61 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-30 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "area",
+  "area_ar",
+  "status",
+  "summary",
+  "summary_ar"
+ ],
+ "fields": [
+  {
+   "fieldname": "area",
+   "fieldtype": "Data",
+   "label": "Area",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "area_ar",
+   "fieldtype": "Data",
+   "label": "Area (Arabic)"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "In Place\nIn Progress",
+   "in_list_view": 1,
+   "default": "In Place"
+  },
+  {
+   "fieldname": "summary",
+   "fieldtype": "Small Text",
+   "label": "Summary",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "summary_ar",
+   "fieldtype": "Small Text",
+   "label": "Summary (Arabic)"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-30 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "AlphaX Trust",
+ "name": "Trust Practice",
+ "owner": "Administrator",
+ "permissions": [],
+ "states": [],
+ "row_format": "Dynamic",
+ "istable": 1,
+ "editable_grid": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

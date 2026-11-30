@@ -1,0 +1,264 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-30 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "tab_1_questionnaire",
+  "title",
+  "customer_name",
+  "party_type",
+  "party",
+  "owner_user",
+  "column_1",
+  "status",
+  "received_on",
+  "due_date",
+  "language",
+  "section_1",
+  "source_file",
+  "sheet_name",
+  "question_column",
+  "column_2",
+  "answer_column",
+  "header_row",
+  "min_confidence",
+  "tab_2_questions",
+  "questions",
+  "tab_3_progress",
+  "total_questions",
+  "approved_count",
+  "suggested_count",
+  "column_3",
+  "progress",
+  "answered_file"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_1_questionnaire",
+   "fieldtype": "Tab Break",
+   "label": "Questionnaire"
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1,
+   "in_list_view": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "customer_name",
+   "fieldtype": "Data",
+   "label": "Customer",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "party_type",
+   "fieldtype": "Link",
+   "label": "Linked Record Type",
+   "options": "DocType",
+   "description": "Optional: link a Customer, Lead or Opportunity."
+  },
+  {
+   "fieldname": "party",
+   "fieldtype": "Dynamic Link",
+   "label": "Linked Record",
+   "options": "party_type"
+  },
+  {
+   "fieldname": "owner_user",
+   "fieldtype": "Link",
+   "label": "Owner",
+   "options": "User"
+  },
+  {
+   "fieldname": "column_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Received\nIn Progress\nIn Review\nSubmitted",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "default": "Received"
+  },
+  {
+   "fieldname": "received_on",
+   "fieldtype": "Date",
+   "label": "Received",
+   "default": "Today"
+  },
+  {
+   "fieldname": "due_date",
+   "fieldtype": "Date",
+   "label": "Due",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "language",
+   "fieldtype": "Select",
+   "label": "Answer Language",
+   "options": "English\nArabic",
+   "default": "English"
+  },
+  {
+   "fieldname": "section_1",
+   "fieldtype": "Section Break",
+   "label": "Source File"
+  },
+  {
+   "fieldname": "source_file",
+   "fieldtype": "Attach",
+   "label": "Questionnaire File (XLSX/CSV)"
+  },
+  {
+   "fieldname": "sheet_name",
+   "fieldtype": "Data",
+   "label": "Sheet",
+   "description": "Leave blank for the first sheet"
+  },
+  {
+   "fieldname": "question_column",
+   "fieldtype": "Data",
+   "label": "Question Column",
+   "description": "Column letter (e.g. C) or header text. Blank = auto-detect."
+  },
+  {
+   "fieldname": "column_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "answer_column",
+   "fieldtype": "Data",
+   "label": "Answer Column",
+   "description": "Where answers are written on export. Blank = two new columns after the last one."
+  },
+  {
+   "fieldname": "header_row",
+   "fieldtype": "Int",
+   "label": "Header Row",
+   "default": "1"
+  },
+  {
+   "fieldname": "min_confidence",
+   "fieldtype": "Percent",
+   "label": "Auto-suggest Above Confidence",
+   "description": "0 = use the default in Trust Center Settings.",
+   "precision": "1"
+  },
+  {
+   "fieldname": "tab_2_questions",
+   "fieldtype": "Tab Break",
+   "label": "Questions"
+  },
+  {
+   "fieldname": "questions",
+   "fieldtype": "Table",
+   "label": "Questions",
+   "options": "Trust Questionnaire Question"
+  },
+  {
+   "fieldname": "tab_3_progress",
+   "fieldtype": "Tab Break",
+   "label": "Progress"
+  },
+  {
+   "fieldname": "total_questions",
+   "fieldtype": "Int",
+   "label": "Questions",
+   "read_only": 1,
+   "default": "0"
+  },
+  {
+   "fieldname": "approved_count",
+   "fieldtype": "Int",
+   "label": "Approved",
+   "read_only": 1,
+   "default": "0"
+  },
+  {
+   "fieldname": "suggested_count",
+   "fieldtype": "Int",
+   "label": "Suggested / Drafted",
+   "read_only": 1,
+   "default": "0"
+  },
+  {
+   "fieldname": "column_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "progress",
+   "fieldtype": "Percent",
+   "label": "Progress",
+   "read_only": 1,
+   "in_list_view": 1,
+   "precision": "1",
+   "default": "0"
+  },
+  {
+   "fieldname": "answered_file",
+   "fieldtype": "Attach",
+   "label": "Answered File",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-30 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "AlphaX Trust",
+ "name": "Trust Questionnaire",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "print": 1,
+   "report": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Trust Center Manager",
+   "read": 1,
+   "print": 1,
+   "report": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Trust Responder",
+   "read": 1,
+   "print": 1,
+   "report": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "row_format": "Dynamic",
+ "autoname": "format:CQ-{#####}",
+ "title_field": "title",
+ "naming_rule": "Expression",
+ "track_changes": 1
+}

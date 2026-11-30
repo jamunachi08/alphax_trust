@@ -1,0 +1,98 @@
+AlphaX Trust,ألفاإكس ثقة
+Trust Center Settings,إعدادات مركز الثقة
+Trust Practice,ممارسة أمنية
+Trust Certification,شهادة
+Trust Document,وثيقة مركز الثقة
+Trust Subprocessor,معالج فرعي
+Trust Access Document,وثيقة ممنوحة
+Trust Download,سجل تنزيل
+Trust Access Request,طلب وصول
+Trust Answer,إجابة معتمدة
+Trust Questionnaire,استبيان عميل
+Trust Questionnaire Question,سؤال الاستبيان
+Trust Center Manager,مدير مركز الثقة
+Trust Responder,مسؤول الإجابة على الاستبيانات
+Trust Center,مركز الثقة
+NDA Access,الوصول بموجب اتفاقية عدم الإفصاح
+Questionnaires,الاستبيانات
+Answer Library,مكتبة الإجابات
+Access Requests,طلبات الوصول
+Documents,الوثائق
+Certifications,الشهادات
+Settings,الإعدادات
+Sub-processors,المعالجون الفرعيون
+Answering,الإجابة
+Security Practices,ممارسات الأمن
+Practices,الممارسات
+Sections Shown,الأقسام المعروضة
+Introduction,المقدمة
+Publish Trust Center at /trust,نشر مركز الثقة على /trust
+Company Name,اسم الشركة
+Logo,الشعار
+Brand Colour,لون العلامة
+Security Contact Email,بريد التواصل الأمني
+Approve & Send Link,اعتماد وإرسال الرابط
+Re-approve & Send New Link,إعادة الاعتماد وإرسال رابط جديد
+Reject,رفض
+Revoke Link,إلغاء الرابط
+Approve,اعتماد
+Retire,إيقاف
+Find Similar Answers,البحث عن إجابات مشابهة
+Preview (English),معاينة (إنجليزي)
+Preview (Arabic),معاينة (عربي)
+Answer,الإجابة
+1. Import Questions,1. استيراد الأسئلة
+2. Match Answer Library,2. المطابقة مع مكتبة الإجابات
+3. AI Draft Unanswered,3. صياغة الأسئلة غير المجابة بالذكاء الاصطناعي
+4. Approve High-Confidence Matches,4. اعتماد المطابقات عالية الثقة
+5. Export Answered File,5. تصدير الملف المجاب
+Download Answered File,تنزيل الملف المجاب
+Save to Answer Library,حفظ في مكتبة الإجابات
+Minimum confidence,الحد الأدنى للثقة
+Pending,قيد الانتظار
+Approved,معتمد
+Rejected,مرفوض
+Expired,منتهي
+Draft,مسودة
+Retired,موقوف
+Unanswered,بدون إجابة
+Suggested,مقترح
+AI Draft,مسودة ذكاء اصطناعي
+Received,مستلم
+In Progress,قيد التنفيذ
+In Review,قيد المراجعة
+Submitted,مُرسل
+In Place,مطبق
+Active,سارية
+Withdrawn,مسحوبة
+Public,عام
+NDA,اتفاقية عدم إفصاح
+Inside Kingdom,داخل المملكة
+Outside Kingdom,خارج المملكة
+Both,داخل وخارج المملكة
+Standard Question,السؤال المعياري
+Short Answer,الإجابة المختصرة
+Match Confidence,درجة المطابقة
+Library Answer,إجابة المكتبة
+Questions,الأسئلة
+Progress,التقدم
+Customer,العميل
+Provider,الجهة
+Purpose,الغرض
+Data Location,موقع البيانات
+Answer Owner,مالك الإجابة
+Review Due,موعد المراجعة
+Times Used,مرات الاستخدام
+Downloads,التنزيلات
+Link Expires,انتهاء الرابط
+Max Downloads,الحد الأقصى للتنزيلات
+The answer library has no approved answers yet.,لا توجد إجابات معتمدة في المكتبة بعد.
+Library answers are approved by someone other than their author.,يتم اعتماد إجابات المكتبة من شخص غير كاتبها.
+Answer changed: it returns to Draft until re-approved.,تم تعديل الإجابة: ستعود مسودة حتى يعاد اعتمادها.
+NDA documents must be uploaded as private files.,يجب رفع وثائق اتفاقية عدم الإفصاح كملفات خاصة.
+Please use your company email address.,يرجى استخدام البريد الإلكتروني للشركة.
+You must accept the NDA terms to request access.,يجب الموافقة على شروط عدم الإفصاح لطلب الوصول.
+Enter a valid business email address.,أدخل بريد عمل صحيحاً.
+Thank you. We will review your request and email you a private link.,شكراً لكم. سنراجع طلبكم ونرسل لكم رابطاً خاصاً بالبريد.
+Approved. A private download link has been emailed to you.,تم الاعتماد. أرسلنا لكم رابط تنزيل خاصاً بالبريد.
+We already have a pending request from this address.,لدينا طلب قيد المراجعة من هذا البريد.

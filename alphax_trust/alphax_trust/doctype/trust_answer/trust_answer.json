@@ -1,0 +1,207 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-30 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "tab_1_answer",
+  "question",
+  "question_ar",
+  "category",
+  "short_answer",
+  "column_1",
+  "status",
+  "answer_owner",
+  "approved_by",
+  "approved_on",
+  "review_due",
+  "usage_count",
+  "section_1",
+  "answer",
+  "answer_ar",
+  "keywords",
+  "tab_2_backing",
+  "backing",
+  "source_doctype",
+  "source_name"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_1_answer",
+   "fieldtype": "Tab Break",
+   "label": "Answer"
+  },
+  {
+   "fieldname": "question",
+   "fieldtype": "Small Text",
+   "label": "Standard Question",
+   "reqd": 1,
+   "in_list_view": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "question_ar",
+   "fieldtype": "Small Text",
+   "label": "Question (Arabic)"
+  },
+  {
+   "fieldname": "category",
+   "fieldtype": "Select",
+   "label": "Category",
+   "options": "Governance\nAccess Control\nData Protection\nPrivacy\nOperations\nIncident Response\nBusiness Continuity\nThird Parties\nApplication Security\nCompliance\nHuman Resources\nPhysical Security\nAI",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "short_answer",
+   "fieldtype": "Select",
+   "label": "Short Answer",
+   "options": "Yes\nNo\nPartial\nNot Applicable",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nApproved\nRetired",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "default": "Draft"
+  },
+  {
+   "fieldname": "answer_owner",
+   "fieldtype": "Link",
+   "label": "Answer Owner",
+   "options": "User"
+  },
+  {
+   "fieldname": "approved_by",
+   "fieldtype": "Link",
+   "label": "Approved By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "approved_on",
+   "fieldtype": "Date",
+   "label": "Approved On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "review_due",
+   "fieldtype": "Date",
+   "label": "Review Due"
+  },
+  {
+   "fieldname": "usage_count",
+   "fieldtype": "Int",
+   "label": "Times Used",
+   "read_only": 1,
+   "in_list_view": 1,
+   "default": "0"
+  },
+  {
+   "fieldname": "section_1",
+   "fieldtype": "Section Break",
+   "label": "Answer"
+  },
+  {
+   "fieldname": "answer",
+   "fieldtype": "Text",
+   "label": "Answer (English)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "answer_ar",
+   "fieldtype": "Text",
+   "label": "Answer (Arabic)"
+  },
+  {
+   "fieldname": "keywords",
+   "fieldtype": "Small Text",
+   "label": "Alternative Phrasings / Keywords",
+   "description": "Other ways customers ask this question, one per line. Improves matching."
+  },
+  {
+   "fieldname": "tab_2_backing",
+   "fieldtype": "Tab Break",
+   "label": "Backing"
+  },
+  {
+   "fieldname": "backing",
+   "fieldtype": "Small Text",
+   "label": "Supporting Controls, Policies and Evidence",
+   "description": "References a reviewer can check, e.g. control codes, policy names, certificate numbers."
+  },
+  {
+   "fieldname": "source_doctype",
+   "fieldtype": "Link",
+   "label": "Source Type",
+   "options": "DocType"
+  },
+  {
+   "fieldname": "source_name",
+   "fieldtype": "Dynamic Link",
+   "label": "Source Record",
+   "options": "source_doctype"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-30 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "AlphaX Trust",
+ "name": "Trust Answer",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "print": 1,
+   "report": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Trust Center Manager",
+   "read": 1,
+   "print": 1,
+   "report": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Trust Responder",
+   "read": 1,
+   "print": 1,
+   "report": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "row_format": "Dynamic",
+ "autoname": "format:ANS-{#####}",
+ "title_field": "question",
+ "search_fields": "category,short_answer",
+ "naming_rule": "Expression",
+ "track_changes": 1
+}

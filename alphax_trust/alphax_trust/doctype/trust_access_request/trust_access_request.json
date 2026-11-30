@@ -1,0 +1,209 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-30 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "requester_name",
+  "email",
+  "company",
+  "job_title",
+  "column_1",
+  "status",
+  "nda_accepted",
+  "nda_accepted_on",
+  "request_ip",
+  "section_1",
+  "reason",
+  "section_2",
+  "documents",
+  "approved_by",
+  "expires_on",
+  "column_2",
+  "max_downloads",
+  "downloads_used",
+  "access_token",
+  "section_3",
+  "downloads"
+ ],
+ "fields": [
+  {
+   "fieldname": "requester_name",
+   "fieldtype": "Data",
+   "label": "Name",
+   "reqd": 1,
+   "in_list_view": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "Email",
+   "reqd": 1,
+   "in_list_view": 1,
+   "options": "Email"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Data",
+   "label": "Company",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "job_title",
+   "fieldtype": "Data",
+   "label": "Job Title"
+  },
+  {
+   "fieldname": "column_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Pending\nApproved\nRejected\nExpired",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "default": "Pending"
+  },
+  {
+   "fieldname": "nda_accepted",
+   "fieldtype": "Check",
+   "label": "NDA Accepted",
+   "read_only": 1
+  },
+  {
+   "fieldname": "nda_accepted_on",
+   "fieldtype": "Datetime",
+   "label": "NDA Accepted On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "request_ip",
+   "fieldtype": "Data",
+   "label": "Request IP",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_1",
+   "fieldtype": "Section Break",
+   "label": "Purpose"
+  },
+  {
+   "fieldname": "reason",
+   "fieldtype": "Small Text",
+   "label": "Reason"
+  },
+  {
+   "fieldname": "section_2",
+   "fieldtype": "Section Break",
+   "label": "Access"
+  },
+  {
+   "fieldname": "documents",
+   "fieldtype": "Table",
+   "label": "Documents Granted (empty = all NDA documents)",
+   "options": "Trust Access Document"
+  },
+  {
+   "fieldname": "approved_by",
+   "fieldtype": "Link",
+   "label": "Approved By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "expires_on",
+   "fieldtype": "Datetime",
+   "label": "Link Expires",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "max_downloads",
+   "fieldtype": "Int",
+   "label": "Max Downloads"
+  },
+  {
+   "fieldname": "downloads_used",
+   "fieldtype": "Int",
+   "label": "Downloads Used",
+   "read_only": 1,
+   "default": "0"
+  },
+  {
+   "fieldname": "access_token",
+   "fieldtype": "Data",
+   "label": "Token",
+   "hidden": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "section_3",
+   "fieldtype": "Section Break",
+   "label": "Download Log"
+  },
+  {
+   "fieldname": "downloads",
+   "fieldtype": "Table",
+   "label": "Downloads",
+   "options": "Trust Download"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-30 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "AlphaX Trust",
+ "name": "Trust Access Request",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "print": 1,
+   "report": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Trust Center Manager",
+   "read": 1,
+   "print": 1,
+   "report": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Trust Responder",
+   "read": 1,
+   "print": 1,
+   "report": 1,
+   "export": 0,
+   "email": 1,
+   "share": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "row_format": "Dynamic",
+ "autoname": "format:TAR-{#####}",
+ "title_field": "company",
+ "naming_rule": "Expression",
+ "track_changes": 1
+}

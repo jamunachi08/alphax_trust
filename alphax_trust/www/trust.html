@@ -1,0 +1,70 @@
+{% extends "templates/web.html" %}
+{% block title %}{{ trust.title }}{% endblock %}
+{% block page_content %}
+{% set ar = trust.lang == "ar" %}
+<style>
+.axt{--c:{{ trust.color }};max-width:1040px;margin:0 auto;padding:12px 0 40px;font-size:15px}
+.axt header{display:flex;align-items:center;gap:14px}.axt header img{max-height:48px}
+.axt h1{font-size:30px;color:var(--c);margin:0}.axt h2{font-size:19px;color:var(--c);margin:34px 0 12px;border-bottom:2px solid #e6eef5;padding-bottom:6px}
+.axt .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.axt .card{border:1px solid #e3e8ef;border-radius:10px;padding:14px;background:#fff}
+.axt .muted{color:#667085;font-size:13px}.axt .pill{display:inline-block;border-radius:10px;padding:1px 9px;font-size:12px;background:#e8f5ee;color:#1f8a70}
+.axt .pill.amber{background:#fff4e5;color:#b25e09}.axt .bar{background:#eef1f5;height:8px;border-radius:5px;margin-top:8px}.axt .bar i{display:block;height:8px;border-radius:5px;background:var(--c)}
+.axt[dir=rtl] h1,.axt[dir=rtl] h2,.axt[dir=rtl] p{text-align:right}
+.axt table{width:100%}.axt td,.axt th{padding:7px 4px;border-bottom:1px solid #eef1f5;text-align:start}
+.axt .lang{margin-inline-start:auto;font-size:13px}.axt form input,.axt form textarea{width:100%;margin-bottom:8px}
+</style>
+<div class="axt" dir="{{ trust.dir }}">
+	<header>{% if trust.logo %}<img src="{{ trust.logo }}" alt="">{% endif %}<h1>{{ trust.title }}</h1>
+	<a class="lang" href="?lang={{ 'en' if ar else 'ar' }}">{{ "English" if ar else "العربية" }}</a></header>
+	{% if trust.company %}<p class="muted">{{ trust.company }}</p>{% endif %}
+	<div>{{ trust.intro }}</div>
+	{% if trust.security_email %}<p class="muted">{{ "للإبلاغ عن مشكلة أمنية" if ar else "Report a security issue" }}: <a href="mailto:{{ trust.security_email }}">{{ trust.security_email }}</a></p>{% endif %}
+
+	{% if trust.certifications %}<h2>{{ "الشهادات والاعتمادات" if ar else "Certifications & attestations" }}</h2>
+	<div class="grid">{% for c in trust.certifications %}<div class="card"><b>{{ c.label }}</b>
+		<div class="muted">{{ c.issuer or "" }}</div>
+		<span class="pill {{ '' if c.status == 'Active' else 'amber' }}">{{ ("سارية" if c.status == "Active" else "قيد التنفيذ") if ar else c.status }}</span>
+		{% if c.expires_on %}<div class="muted">{{ "تنتهي" if ar else "Valid until" }} {{ frappe.format_date(c.expires_on) }}</div>{% endif %}</div>{% endfor %}</div>{% endif %}
+
+	{% if trust.readiness %}<h2>{{ "جاهزية الامتثال" if ar else "Compliance readiness" }}</h2>
+	<div class="grid">{% for r in trust.readiness %}<div class="card"><b>{{ r.title }}</b><div class="bar"><i style="width:{{ r.score }}%"></i></div>
+		<div class="muted">{{ r.score }}%</div></div>{% endfor %}</div>
+	<p class="muted">{{ "مؤشر داخلي محدث تلقائياً من التقييمات والأدلة والملاحظات المفتوحة." if ar else "Internal readiness indicator, updated automatically from assessments, evidence and open findings." }}</p>{% endif %}
+
+	{% if trust.practices %}<h2>{{ "ممارسات الأمن" if ar else "Security practices" }}</h2>
+	<div class="grid">{% for a in trust.practices %}<div class="card"><b>{{ a.area }}</b>
+		{% if a.total %}<div class="muted">{{ a.live }} / {{ a.total }} {{ "ضوابط مطبقة" if ar else "controls in operation" }}</div>
+		{% else %}<div class="muted">{{ a.summary or "" }}</div>{% if a.status == "In Progress" %}<span class="pill amber">{{ "قيد التنفيذ" if ar else "In progress" }}</span>{% endif %}{% endif %}</div>{% endfor %}</div>{% endif %}
+
+	{% if trust.policies %}<h2>{{ "السياسات" if ar else "Policies" }}</h2>
+	<table>{% for p in trust.policies %}<tr><td><b>{{ p.title }}</b><div class="muted">{{ p.summary or "" }}</div></td><td class="muted">{% if p.version %}v{{ p.version }}{% endif %}</td></tr>{% endfor %}</table>{% endif %}
+
+	{% if trust.subprocessors %}<h2>{{ "المعالجون الفرعيون" if ar else "Sub-processors" }}</h2>
+	<table><tr><th>{{ "الجهة" if ar else "Provider" }}</th><th>{{ "الغرض" if ar else "Purpose" }}</th><th>{{ "الموقع" if ar else "Location" }}</th></tr>
+	{% for s in trust.subprocessors %}<tr><td>{{ s.provider_name }}</td><td>{{ s.purpose or "" }}</td><td>{{ [s.country, s.location_label] | select | join(" · ") }}</td></tr>{% endfor %}</table>{% endif %}
+
+	{% if trust.documents %}<h2>{{ "الوثائق" if ar else "Documents" }}</h2>
+	<table>{% for d in trust.documents %}<tr><td><b>{{ d.label }}</b><div class="muted">{{ d.text or d.category or "" }}</div></td>
+		<td>{% if d.access_level == "Public" %}<a href="/api/method/alphax_trust.api.center.public_download?document={{ d.name }}">{{ "تنزيل" if ar else "Download" }}</a>
+		{% else %}<span class="pill amber">{{ "يتطلب اتفاقية عدم إفصاح" if ar else "Under NDA" }}</span>{% endif %}</td></tr>{% endfor %}</table>
+
+	{% if trust.documents | selectattr("access_level", "equalto", "NDA") | list %}
+	<h2>{{ "طلب الوصول إلى الوثائق المحمية" if ar else "Request access to NDA documents" }}</h2>
+	<form id="axt-form" class="card" onsubmit="return axtSubmit(event)">
+		<input name="requester_name" class="form-control" placeholder="{{ 'الاسم' if ar else 'Full name' }}" required maxlength="140">
+		<input name="email" type="email" class="form-control" placeholder="{{ 'البريد الإلكتروني للعمل' if ar else 'Work email' }}" required>
+		<input name="company" class="form-control" placeholder="{{ 'الشركة' if ar else 'Company' }}" required maxlength="140">
+		<input name="job_title" class="form-control" placeholder="{{ 'المسمى الوظيفي' if ar else 'Job title' }}" maxlength="140">
+		<textarea name="reason" class="form-control" rows="2" placeholder="{{ 'سبب الطلب' if ar else 'Why do you need access?' }}"></textarea>
+		{% if trust.nda_text %}<div class="muted" style="max-height:140px;overflow:auto;border:1px solid #eef1f5;padding:8px;margin-bottom:8px">{{ trust.nda_text }}</div>{% endif %}
+		<label><input type="checkbox" name="nda_accepted" value="1" required style="width:auto"> {{ "أوافق على شروط عدم الإفصاح" if ar else "I accept the non-disclosure terms" }}</label><br>
+		<button class="btn btn-primary btn-sm" type="submit">{{ "إرسال الطلب" if ar else "Request access" }}</button>
+		<div id="axt-msg" class="muted" style="margin-top:8px"></div>
+	</form>{% endif %}{% endif %}
+</div>
+<script>
+function axtSubmit(e){e.preventDefault();const f=new FormData(e.target);const args={};f.forEach((v,k)=>args[k]=v);
+frappe.call({method:"alphax_trust.api.center.request_access",args:args,callback:(r)=>{document.getElementById("axt-msg").innerText=r.message.message;e.target.reset();}});return false;}
+</script>
+{% endblock %}

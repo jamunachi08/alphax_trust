@@ -1,0 +1,290 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-30 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "tab_1_trust_center",
+  "enabled",
+  "company_name",
+  "page_title",
+  "page_title_ar",
+  "column_1",
+  "logo",
+  "brand_color",
+  "security_email",
+  "section_1",
+  "intro",
+  "intro_ar",
+  "section_2",
+  "show_certifications",
+  "show_practices",
+  "show_subprocessors",
+  "column_2",
+  "show_documents",
+  "show_readiness",
+  "show_policies",
+  "section_3",
+  "practices",
+  "tab_2_nda_access",
+  "nda_text",
+  "access_link_days",
+  "max_downloads",
+  "column_3",
+  "block_free_email",
+  "auto_approve_domains",
+  "notify_role",
+  "tab_3_answering",
+  "min_confidence",
+  "answer_review_months",
+  "section_4",
+  "ai_enabled",
+  "ai_base_url",
+  "column_4",
+  "ai_model",
+  "ai_api_key"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_1_trust_center",
+   "fieldtype": "Tab Break",
+   "label": "Trust Center"
+  },
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Publish Trust Center at /trust"
+  },
+  {
+   "fieldname": "company_name",
+   "fieldtype": "Data",
+   "label": "Company Name"
+  },
+  {
+   "fieldname": "page_title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "default": "Security & Trust Center"
+  },
+  {
+   "fieldname": "page_title_ar",
+   "fieldtype": "Data",
+   "label": "Title (Arabic)",
+   "default": "مركز الأمان والثقة"
+  },
+  {
+   "fieldname": "column_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "logo",
+   "fieldtype": "Attach Image",
+   "label": "Logo"
+  },
+  {
+   "fieldname": "brand_color",
+   "fieldtype": "Color",
+   "label": "Brand Colour",
+   "default": "#0f4c81"
+  },
+  {
+   "fieldname": "security_email",
+   "fieldtype": "Data",
+   "label": "Security Contact Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "section_1",
+   "fieldtype": "Section Break",
+   "label": "Introduction"
+  },
+  {
+   "fieldname": "intro",
+   "fieldtype": "Text Editor",
+   "label": "Introduction (English)"
+  },
+  {
+   "fieldname": "intro_ar",
+   "fieldtype": "Text Editor",
+   "label": "Introduction (Arabic)"
+  },
+  {
+   "fieldname": "section_2",
+   "fieldtype": "Section Break",
+   "label": "Sections Shown"
+  },
+  {
+   "fieldname": "show_certifications",
+   "fieldtype": "Check",
+   "label": "Certifications",
+   "default": "1"
+  },
+  {
+   "fieldname": "show_practices",
+   "fieldtype": "Check",
+   "label": "Security Practices",
+   "default": "1"
+  },
+  {
+   "fieldname": "show_subprocessors",
+   "fieldtype": "Check",
+   "label": "Sub-processors",
+   "default": "1"
+  },
+  {
+   "fieldname": "column_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "show_documents",
+   "fieldtype": "Check",
+   "label": "Documents",
+   "default": "1"
+  },
+  {
+   "fieldname": "show_readiness",
+   "fieldtype": "Check",
+   "label": "Compliance Readiness (from connected GRC app)",
+   "default": "1"
+  },
+  {
+   "fieldname": "show_policies",
+   "fieldtype": "Check",
+   "label": "Published Policies (from connected GRC app)",
+   "default": "1"
+  },
+  {
+   "fieldname": "section_3",
+   "fieldtype": "Section Break",
+   "label": "Security Practices"
+  },
+  {
+   "fieldname": "practices",
+   "fieldtype": "Table",
+   "label": "Practices",
+   "options": "Trust Practice",
+   "description": "Shown as cards on the Trust Center. A connected GRC app can add its live control areas."
+  },
+  {
+   "fieldname": "tab_2_nda_access",
+   "fieldtype": "Tab Break",
+   "label": "NDA Access"
+  },
+  {
+   "fieldname": "nda_text",
+   "fieldtype": "Text Editor",
+   "label": "NDA Terms Shown to Requesters"
+  },
+  {
+   "fieldname": "access_link_days",
+   "fieldtype": "Int",
+   "label": "Access Link Valid (days)",
+   "default": "7"
+  },
+  {
+   "fieldname": "max_downloads",
+   "fieldtype": "Int",
+   "label": "Max Downloads per Approved Request",
+   "default": "10"
+  },
+  {
+   "fieldname": "column_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "block_free_email",
+   "fieldtype": "Check",
+   "label": "Reject Free Email Domains",
+   "default": "1"
+  },
+  {
+   "fieldname": "auto_approve_domains",
+   "fieldtype": "Small Text",
+   "label": "Auto-approve Email Domains",
+   "description": "One domain per line (e.g. existing customers). Others wait for approval."
+  },
+  {
+   "fieldname": "notify_role",
+   "fieldtype": "Link",
+   "label": "Notify Role on New Requests",
+   "options": "Role",
+   "default": "Trust Center Manager"
+  },
+  {
+   "fieldname": "tab_3_answering",
+   "fieldtype": "Tab Break",
+   "label": "Answering"
+  },
+  {
+   "fieldname": "min_confidence",
+   "fieldtype": "Percent",
+   "label": "Default Auto-suggest Confidence",
+   "default": "35",
+   "precision": "1"
+  },
+  {
+   "fieldname": "answer_review_months",
+   "fieldtype": "Int",
+   "label": "Answer Review Cycle (months)",
+   "default": "12"
+  },
+  {
+   "fieldname": "section_4",
+   "fieldtype": "Section Break",
+   "label": "AI Drafting (optional)"
+  },
+  {
+   "fieldname": "ai_enabled",
+   "fieldtype": "Check",
+   "label": "Draft Unanswered Questions with AI",
+   "description": "Any OpenAI-compatible endpoint: an in-Kingdom or on-prem model keeps answers inside your network. The AI only sees approved library answers."
+  },
+  {
+   "fieldname": "ai_base_url",
+   "fieldtype": "Data",
+   "label": "API Base URL",
+   "description": "e.g. https://llm.internal.example/v1"
+  },
+  {
+   "fieldname": "column_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "ai_model",
+   "fieldtype": "Data",
+   "label": "Model"
+  },
+  {
+   "fieldname": "ai_api_key",
+   "fieldtype": "Password",
+   "label": "API Key"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-30 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "AlphaX Trust",
+ "name": "Trust Center Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "print": 1,
+   "write": 1
+  },
+  {
+   "role": "Trust Center Manager",
+   "read": 1,
+   "print": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "row_format": "Dynamic",
+ "issingle": 1
+}
